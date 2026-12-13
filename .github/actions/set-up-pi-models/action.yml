@@ -59,7 +59,7 @@ runs:
                 "api": $edenApi,
                 "models": [
                   { "id": "fireworks_ai/accounts/fireworks/models/glm-5p3-flash", "key": "glm", "contextWindow": 128000, "maxTokens": 65536 },
-                  { "id": "deepinfra/tencent/Hy3", "key": "hy3", "contextWindow": 128000, "maxTokens": 65536 }
+                  { "id": "tencent/hy4-flash", "key": "hy4", "contextWindow": 128000, "maxTokens": 65536 }
                 ]
               }
             }
