@@ -69,6 +69,6 @@ Everything else is a projection of existing state: the ownership registry, the p
 
 - Infrastructure runbook (`infra.md`) for the service and dependency map
 - Market data services (`market-data-services.md`) for the aggregation and correction contract
-- Market data (`market-data.md`) for the ingest pipeline
+- Market data targets (`../proposals/market-data.md`) for the resolution, quantity, and count decision tables
 - Environment variables (`environment-variables.md`) for the portfolio service referenced above
 - Health checks (`health-checks.md`) for the platform probe contract the API follows

@@ -2,7 +2,7 @@
 
 The front-end API's `SessionStore` (`crates/control-plane/front-end-api/src/auth/session_store.rs`) keeps every login secret — `Login { owner, secret }` — as a plain `String` in a `HashMap` for the life of the process, and verifies logins with direct string equality (`login.secret == secret`). Secrets enter through registration and are never dropped. Any heap or core dump of the process therefore yields every login secret at once.
 
-This document is only about the secret material itself. The store-level questions (durability, replication, restart) are covered in `docs/in-memory-stores.md`, and the equivalent analysis for exchange API credentials is in `docs/exchange-credential-protection-options.md`.
+This document is only about the secret material itself. The store-level questions (durability, replication, restart) are covered in `docs/proposals/in-memory-stores.md`, and the equivalent analysis for exchange API credentials is in `docs/proposals/exchange-credential-protection-options.md`.
 
 ## What constrains the options
 
@@ -48,4 +48,4 @@ Salted hashing is the only option whose cons column is effectively empty: the se
 
 - Login secrets hashed at registration with a per-login salt, verified by constant-time digest comparison — never stored in plaintext.
 - Zeroizing types around the presented secret so the only plaintext copy, at verify time, is scrubbed once verification finishes.
-- If the store later moves to a durable system (per `docs/in-memory-stores.md`), the hashed form carries over unchanged: digests in the row, plaintext only on the wire during registration and verification.
+- If the store later moves to a durable system (per `docs/proposals/in-memory-stores.md`), the hashed form carries over unchanged: digests in the row, plaintext only on the wire during registration and verification.
