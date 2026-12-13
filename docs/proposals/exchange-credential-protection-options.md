@@ -2,7 +2,7 @@
 
 The front-end API's `AccountStore` (`crates/control-plane/front-end-api/src/accounts/account_store.rs`) keeps every linked account's exchange API credentials — `Credentials { api_key, api_secret }` — as plain `String`s inside `AccountRow.credentials: Option<Credentials>`, in a `Mutex<Vec<AccountRow>>` for as long as the account stays linked. Credentials enter through link and replace-credentials, are read by validate, and are only dropped at unlink. Any heap or core dump of the process therefore yields every account's exchange secret at once.
 
-This document is only about the secret material itself. The store-level questions (durability, replication, restart) are covered in `docs/in-memory-stores.md`, and the equivalent analysis for login secrets is in `docs/login-credential-protection-options.md`.
+This document is only about the secret material itself. The store-level questions (durability, replication, restart) are covered in `docs/proposals/in-memory-stores.md`, and the equivalent analysis for login secrets is in `docs/proposals/login-credential-protection-options.md`.
 
 ## What constrains the options
 
@@ -26,7 +26,7 @@ Keep the store structure, but `AccountRow` holds ciphertext only: credentials ar
 
 ### Durable encrypted store
 
-Move account rows to DynamoDB with a customer-managed KMS key, credentials as an encrypted attribute (the direction already proposed for this store in `docs/in-memory-stores.md`). Label uniqueness maps onto a conditional write.
+Move account rows to DynamoDB with a customer-managed KMS key, credentials as an encrypted attribute (the direction already proposed for this store in `docs/proposals/in-memory-stores.md`). Label uniqueness maps onto a conditional write.
 
 - Pros: fixes the durability and replication defect and the plaintext-at-rest defect in one move; operators, snapshots, and backups see ciphertext; uses infrastructure the platform already runs.
 - Cons: the widest change of the three; plaintext still transits process memory on every link, replace, and validate; consuming the credentials for signing still needs Vault custody or per-use decryption on top.
@@ -61,4 +61,4 @@ The options are not exclusive; a coherent end state composes them:
 
 - Exchange credentials under a single custody decision: either Vault holds them and the API holds references, or the API holds ciphertext with the key in KMS or Vault.
 - Zeroizing types around every place plaintext must exist, whichever custody is chosen.
-- If the store also moves to a durable system (DynamoDB per `docs/in-memory-stores.md`), the custody decision carries over unchanged: references or ciphertext in the row, plaintext only at the point of use.
+- If the store also moves to a durable system (DynamoDB per `docs/proposals/in-memory-stores.md`), the custody decision carries over unchanged: references or ciphertext in the row, plaintext only at the point of use.
